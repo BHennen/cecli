@@ -72,7 +72,7 @@ class ToolRegistry:
         loaded_custom_tools = []
 
         for tool_path in tools_paths:
-            path = Path(tool_path)
+            path = Path(tool_path).expanduser()
             if path.is_dir():
                 # Find all Python files in the directory
                 for py_file in path.glob("*.py"):
